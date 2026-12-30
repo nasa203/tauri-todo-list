@@ -1,1 +1,1 @@
-i --hate-- dislike typescript
+i ~~hate~~ dislike typescript
