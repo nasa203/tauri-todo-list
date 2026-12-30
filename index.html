@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo List</title>
+    <script type="module" src="/src/main.ts" defer></script>
+  </head>
+
+  <body>
+    <header class="header">
+      <button id="plus">+</button>
+    </header>
+    <main class="container">
+      <!-- task list -->
+
+      <div id="popup-overlay" class="popup-overlay">
+        
+        <div id="popup" class="popup">
+          <div class="popup-top">
+            <h2>Add Task</h2>
+            <input type="text" id="name" placeholder="Enter a task" />
+            <button id="add">Add Task</button>
+          </div>
+
+          <div id="popup-bottom">
+            <button id="closePopupButton">Close</button>
+          </div>
+        </div>
+
+      </div>
+
+      <ul id="list"></ul>
+    </main>
+  </body>
+</html>
