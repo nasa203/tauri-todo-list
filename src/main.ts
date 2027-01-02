@@ -12,18 +12,29 @@ interface Task {
 
 const nameInput = document.querySelector<HTMLInputElement>("#name")!;
 const addBtn = document.querySelector<HTMLButtonElement>("#add")!;
-const list = document.querySelector<HTMLUListElement>("#list")!;
-const showpopup = document.querySelector<HTMLDivElement>("#plus")!;
-const hidepopup = document.querySelector<HTMLDivElement>("#closePopupButton")!;
+const todoList = document.querySelector<HTMLDivElement>("#list")!;
+const viewRoot = document.querySelector<HTMLElement>("#viewRoot")!;
+const viewAll = document.querySelector<HTMLElement>("#viewAll");
+
+function setActiveTab(active: HTMLElement) {
+  viewRoot.classList.remove("active");
+  viewAll?.classList.remove("active");
+
+  active.classList.add("active");
+}
+
+viewRoot.addEventListener("click", () => setActiveTab(viewRoot));
+viewAll?.addEventListener("click", () => setActiveTab(viewAll));
+
 
 
 async function refresh(){
-  list.innerHTML = "";
+  todoList.innerHTML = "";
   invoke<Task[]>("query_all").then((tasks) => {
     tasks.forEach((task) => {
       const li = document.createElement("li");
       li.textContent = task.taskname;
-      list.appendChild(li);
+      todoList.appendChild(li);
     });
   });
 }
@@ -37,17 +48,6 @@ addBtn.addEventListener("click", async () => {
   await invoke("add_task", { taskname: nameInput.value, taskdesc: "", completed: false });
   nameInput.value = "";
   await refresh();
-});
-
-
-showpopup.addEventListener("click", async () => {
-  const overlay = document.querySelector<HTMLDivElement>("#popup-overlay")!;
-  overlay.style.display = "block";
-  document.querySelector<HTMLInputElement>("#name")!.focus();
-});
-hidepopup.addEventListener("click", async () => {
-  const overlay = document.querySelector<HTMLDivElement>("#popup-overlay")!;
-  overlay.style.display = "none";
 });
 
 

@@ -10,28 +10,24 @@
 
   <body>
     <header class="header">
-      <button id="plus">+</button>
+      <div id="topbar">
+        <button id="viewRoot" class="tab active">View Root</button>
+        <button id="viewAll" class="tab">View All</button>
+      </div>
     </header>
+
     <main class="container">
-      <!-- task list -->
 
-      <div id="popup-overlay" class="popup-overlay">
-        
-        <div id="popup" class="popup">
-          <div class="popup-top">
-            <h2>Add Task</h2>
-            <input type="text" id="name" placeholder="Enter a task" />
-            <button id="add">Add Task</button>
-          </div>
-
-          <div id="popup-bottom">
-            <button id="closePopupButton">Close</button>
-          </div>
+      <template id="listItem">
+        <div class="list-item">
+          <input type="checkbox" class="checkbox" />
+          <span class="item-text"></span>
+          <button class="delete-button">Delete</button>
         </div>
+      </template>
+      <div id="list">
 
       </div>
-
-      <ul id="list"></ul>
     </main>
   </body>
 </html>
